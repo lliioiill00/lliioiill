@@ -9,7 +9,7 @@
 <script>
 (()=>{
 const canvas=document.getElementById('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:true});let w,h,dpr=1;
-const player={x:0,z:4,y:0,face:0},camera={yaw:Math.PI,pitch:.28,dist:8.2,drag:null},keys={};let level=0,last=performance.now();
+const player={x:0,z:4,y:0,face:0},camera={yaw:Math.PI,pitch:.65,dist:12.5,drag:null},keys={};let level=0,last=performance.now();
 function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;if(gl)gl.viewport(0,0,canvas.width,canvas.height)}addEventListener('resize',resize);resize();
 const V=(x,y,z)=>[x,y,z], faces=[];
 function addBox(x,y,z,sx,sy,sz,color){let x0=x-sx/2,x1=x+sx/2,y0=y,y1=y+sy,z0=z-sz/2,z1=z+sz/2;let p=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],fs=[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[3,2,6,7],[4,5,1,0]],mul=[.62,.82,.72,.54,1,.46];fs.forEach((f,i)=>faces.push({p:f.map(j=>p[j]),c:tint(color,mul[i])}))}
