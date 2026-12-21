@@ -6,6 +6,7 @@
 </style></head><body><canvas id="view"></canvas>
 <header class="top"><div class="brand"><div class="crest">✦</div><div><div class="title">황금 사자 여관</div><div class="sub">THE GOLDEN LION · THIRD PERSON 3D</div></div></div><div class="actions"><span class="badge">3D EXPLORATION · BLOCKOUT</span><button class="btn on" id="floor1">1층 홀</button><button class="btn" id="floor2">2층 발코니</button><button class="btn" id="restart">처음 위치</button></div></header>
 <section class="bottom"><div class="eyebrow">탐험 중</div><h2 id="status">황금 사자 여관</h2><p id="tip">벽면 블록아웃을 확인하세요.<br>WASD와 마우스로 시점을 조작할 수 있습니다.</p></section><div class="hint"><b>WASD</b> 이동　<b>마우스 드래그</b> 카메라 회전　<b>SHIFT</b> 달리기　<b>E</b> 계단 이용</div><div class="floor"><strong id="floorlabel">1F</strong><span id="floorname">GREAT HALL</span></div><div class="toast" id="toast"></div>
+<script src="./mesh-import.js"></script>
 <script>
 (()=>{
 const canvas=document.getElementById('view'),gl=canvas.getContext('webgl',{alpha:false,antialias:true});let w,h,dpr=1;
@@ -59,7 +60,7 @@ function loop(now){
   }else if(level===1&&onStairLane&&player.z> -3.55&&player.z<6){level=0;syncFloorUI(0);player.y=player.z>=2.1?Math.max(0,Math.min(2.4,(6-player.z)/3.9*2.4)):player.z>=.76?2.58:2.58+Math.max(0,Math.min(1,(.76-player.z)/4.42))*2.57}
   else player.y=level?5.15:0;
   drawWorld3D();requestAnimationFrame(loop)
-}requestAnimationFrame(loop);
+}installMeshImporter(faces);requestAnimationFrame(loop);
 })();
 </script></body></html>
 
